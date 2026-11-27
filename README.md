@@ -11,11 +11,11 @@ emotional states couple to the bioelectric potentials of a co-located
 component of a multi-study research program on plant bioelectric sensing of human
 activity using the Biolingo sensor platform.
 
-The central finding the code reproduces: heart rate **fully mediates** the
-valence→plant coupling specifically in the 44–75 second oscillation band
-(Δb ≈ 34 s), with the valence→HR step (Δa = 8 s) invariant across all eight plant
-frequency bands — a frequency specificity that argues against broadband coupling
-and points to a frequency-selective transduction mechanism.
+The exploratory analyses (April 2026 data) identified a valence→HR→plant association
+chain concentrated in the 44–75 s band; the block-bootstrap check showed that the
+plant-side path is not robust to temporal autocorrelation. The sham-controlled
+replication (November 2026, below) found that the plant's 44–75 s band co-varies with
+heart rate while a sham electrode on identical hardware does not.
 
 ---
 
@@ -104,6 +104,27 @@ microcontrollers (Plant1: RC low-pass, slow-drift; Plant2: 0.1–20 Hz bandpass)
 alongside a Sensirion SCD41 (CO₂/temperature/humidity), a Sensirion SGP40 (VOC
 index), a Polar H10 heart-rate strap, and HSEmotion facial expression recognition.
 This repository covers the analysis only; firmware is maintained separately.
+
+
+## Sham-controlled replication (Sensors revision, November 2026)
+
+Added for the revision of the Sensors manuscript (Section 3.8). The plant and a sham electrode on a
+wet sponge were recorded on two identical AD8232/ESP32 units for eleven days (7–26 Nov 2026); the
+electrode cables were crossed between the units on 22 Nov.
+
+| File | Content |
+|------|---------|
+| `docs/SHAM_RECORDING_PROTOCOL_2026-11-05.md` | pre-specified band, lags and primary outcome (written before the first recording) |
+| `data/sham_replication_log.csv.zip` | 1 Hz log: FER valence/arousal, Polar HR/RMSSD, CO₂, VOC, motion energy, face displacement, swap flag, 1-s means of both units |
+| `data/sham_raw10hz/YYYYMMDD.npz` | 10 Hz bin means of both units rebuilt from the stored 100 Hz raw stream (`analysis/sham_raw_to_10hz.py`) |
+| `analysis/sham_replication.py` | full pipeline: pulse-free 1 Hz series, role assignment, exclusions, segments, B2 envelope, pooled correlations, circular-shift nulls, day-block bootstrap, mediation with the lag grid inside the null |
+| `analysis/sham_results.json`, `analysis/sham_figure.py`, `analysis/sham_figure.png` | results and Figure 7 of the revised manuscript |
+
+```bash
+unzip data/sham_replication_log.csv.zip -d data/
+TZ=UTC python analysis/sham_replication.py      # ~5 min
+python analysis/sham_figure.py
+```
 
 ## Reproducibility notes
 
