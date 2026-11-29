@@ -41,48 +41,73 @@
     "diff": 0.1144,
     "p": 0.0
    },
+   "hr_plant_minus_sham@34": {
+    "diff": 0.1055,
+    "p": 0.0
+   },
+   "hr_boot95@34": {
+    "plant": [
+     0.012,
+     0.119
+    ],
+    "sham": [
+     -0.084,
+     -0.002
+    ],
+    "diff": [
+     0.051,
+     0.17
+    ]
+   },
+   "hr_plantB2@0_env_partialled": 0.0728,
+   "hr_shamB2@0_env_partialled": -0.0537,
+   "B2_envelope_median_mV": {
+    "plant": 2.23,
+    "sham": 3.44
+   },
    "hr_plantB2@0_motion_partialled": 0.0704,
    "hr_boot95@0": {
     "plant": [
      0.02,
-     0.142
+     0.143
     ],
     "sham": [
-     -0.085,
-     0.007
+     -0.086,
+     0.009
     ],
     "diff": [
-     0.049,
-     0.197
+     0.046,
+     0.196
     ]
    },
    "val_plantB2@42": {
     "r": 0.0405,
-    "p": 0.014,
+    "p": 0.01,
     "seg_pos": "11/16"
    },
    "val_shamB2@42": {
     "r": -0.0029,
-    "p": 0.882,
+    "p": 0.892,
     "seg_pos": "5/16"
    },
    "val_plant_minus_sham@42": {
     "diff": 0.0434,
-    "p": 0.064
+    "p": 0.052
    },
    "val_plantB2@42_motion_partialled": 0.0297,
+   "val_plantB2@42_env_partialled": 0.0346,
    "val_boot95@42": {
     "plant": [
-     0.009,
-     0.079
+     0.008,
+     0.081
     ],
     "sham": [
      -0.049,
-     0.044
+     0.045
     ],
     "diff": [
-     -0.003,
-     0.1
+     0.0,
+     0.102
     ]
    },
    "path_a_val_hr@8": 0.23
@@ -119,6 +144,30 @@
     "diff": 0.0852,
     "p": 0.023
    },
+   "hr_plant_minus_sham@34": {
+    "diff": 0.087,
+    "p": 0.02
+   },
+   "hr_boot95@34": {
+    "plant": [
+     0.097,
+     0.105
+    ],
+    "sham": [
+     -0.222,
+     0.085
+    ],
+    "diff": [
+     0.017,
+     0.327
+    ]
+   },
+   "hr_plantB2@0_env_partialled": 0.0925,
+   "hr_shamB2@0_env_partialled": 0.022,
+   "B2_envelope_median_mV": {
+    "plant": 2.45,
+    "sham": 5.52
+   },
    "hr_plantB2@0_motion_partialled": 0.073,
    "hr_boot95@0": {
     "plant": [
@@ -136,19 +185,20 @@
    },
    "val_plantB2@42": {
     "r": -0.0061,
-    "p": 0.844,
+    "p": 0.84,
     "seg_pos": "2/5"
    },
    "val_shamB2@42": {
     "r": -0.004,
-    "p": 0.9,
+    "p": 0.907,
     "seg_pos": "2/5"
    },
    "val_plant_minus_sham@42": {
     "diff": -0.002,
-    "p": 0.966
+    "p": 0.965
    },
    "val_plantB2@42_motion_partialled": -0.0107,
+   "val_plantB2@42_env_partialled": 0.0006,
    "val_boot95@42": {
     "plant": [
      -0.087,
@@ -205,48 +255,73 @@
     "diff": 0.1079,
     "p": 0.0
    },
+   "hr_plant_minus_sham@34": {
+    "diff": 0.1014,
+    "p": 0.0
+   },
+   "hr_boot95@34": {
+    "plant": [
+     0.025,
+     0.112
+    ],
+    "sham": [
+     -0.081,
+     0.019
+    ],
+    "diff": [
+     0.049,
+     0.164
+    ]
+   },
+   "hr_plantB2@0_env_partialled": 0.0774,
+   "hr_shamB2@0_env_partialled": -0.0362,
+   "B2_envelope_median_mV": {
+    "plant": 2.37,
+    "sham": 3.79
+   },
    "hr_plantB2@0_motion_partialled": 0.071,
    "hr_boot95@0": {
     "plant": [
      0.031,
-     0.128
+     0.126
     ],
     "sham": [
-     -0.081,
-     0.024
+     -0.083,
+     0.025
     ],
     "diff": [
      0.05,
-     0.179
+     0.18
     ]
    },
    "val_plantB2@42": {
     "r": 0.03,
-    "p": 0.042,
+    "p": 0.045,
     "seg_pos": "13/21"
    },
    "val_shamB2@42": {
     "r": -0.0032,
-    "p": 0.85,
+    "p": 0.845,
     "seg_pos": "7/21"
    },
    "val_plant_minus_sham@42": {
     "diff": 0.0332,
-    "p": 0.102
+    "p": 0.098
    },
    "val_plantB2@42_motion_partialled": 0.0206,
+   "val_plantB2@42_env_partialled": 0.0265,
    "val_boot95@42": {
     "plant": [
      0.005,
      0.058
     ],
     "sham": [
-     -0.046,
+     -0.048,
      0.037
     ],
     "diff": [
-     -0.007,
-     0.084
+     -0.006,
+     0.087
     ]
    },
    "path_a_val_hr@8": 0.223

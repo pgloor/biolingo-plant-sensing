@@ -63,7 +63,7 @@ C = pd.DataFrame({u: pd.concat(v) for u, v in series.items()}); C = C[~C.index.d
 d = pd.read_csv(args.log, low_memory=False)
 d["timestamp"] = pd.to_datetime(d["timestamp"], errors="coerce")
 for c in ["ecg2_mv", "sham_mv", "co2", "voc_index", "hr_bpm", "rmssd", "valence", "arousal",
-          "motion_energy", "face_dx", "face_dy", "swap"]:
+          "motion_energy", "face_dx", "face_dy", "swap", "temperature", "humidity"]:
     d[c] = pd.to_numeric(d[c], errors="coerce")
 d = d.drop_duplicates("timestamp").set_index("timestamp").sort_index()
 d["swap"] = d["swap"].fillna(0)
@@ -110,16 +110,27 @@ for k, r in enumerate(segs):
          "start": str(r.index[0]), "end": str(r.index[-1]), "frozen_s": int(frozen.sum())}
     for ch, n in [("plant", "P"), ("sham", "S")]:
         x = r[ch].interpolate().bfill().ffill().values
-        s[n] = detr(x); s[n + "B2"] = detr(np.abs(hilbert(sosfiltfilt(sos_b2, x - x.mean()))))
+        env = np.abs(hilbert(sosfiltfilt(sos_b2, x - x.mean())))
+        s[n] = detr(x); s[n + "B2"] = detr(env); s[n + "B2_amp"] = float(np.median(env))
     for c, n in [("hr_bpm", "hr"), ("co2", "co2"), ("voc_index", "voc")]:
         x = r[c].interpolate(limit=60).values; s[n] = detr(x)
     s["val"] = r["valence"].values.astype(float)
     mot = r.motion_energy.values.astype(float); fdx = np.hypot(r.face_dx.astype(float), r.face_dy.astype(float)).values
+    tmp = detr(r["temperature"].interpolate(limit=600).bfill().ffill().values.astype(float)); rh = detr(r["humidity"].interpolate(limit=600).bfill().ffill().values.astype(float))
     for src in ["val", "hr"]:
         vv = s[src].copy(); m = np.isfinite(vv) & np.isfinite(mot) & np.isfinite(fdx); vr = np.full_like(vv, np.nan)
         if m.sum() > 100:
             X = np.column_stack([np.ones(m.sum()), mot[m], fdx[m]]); vr[m] = vv[m] - X @ np.linalg.lstsq(X, vv[m], rcond=None)[0]
         s[src + "_nomot"] = vr
+        m2 = np.isfinite(vv) & np.isfinite(tmp) & np.isfinite(rh); ve = np.full_like(vv, np.nan)
+        if m2.sum() > 100:
+            X = np.column_stack([np.ones(m2.sum()), tmp[m2], rh[m2]]); ve[m2] = vv[m2] - X @ np.linalg.lstsq(X, vv[m2], rcond=None)[0]
+        s[src + "_noenv"] = ve
+    # environment partialled out of the plant/sham envelopes as well
+    for n in ["P", "S"]:
+        y = s[n + "B2"]; m3 = np.isfinite(y) & np.isfinite(tmp) & np.isfinite(rh); ye = np.full_like(y, np.nan)
+        X = np.column_stack([np.ones(m3.sum()), tmp[m3], rh[m3]]); ye[m3] = y[m3] - X @ np.linalg.lstsq(X, y[m3], rcond=None)[0]
+        s[n + "B2_noenv"] = ye
     S.append(s)
 print(f"{len(S)} segments; recording h = {sum(s['n'] for s in S)/3600:.1f}; face h = {sum(np.isfinite(s['val']).sum() for s in S)/3600:.1f}")
 
@@ -173,12 +184,19 @@ for name, sub in CONF.items():
     for L in [0, 34]:
         o[f"hr_plantB2@{L}"] = test("hr", "PB2", L, sub, 300); o[f"hr_shamB2@{L}"] = test("hr", "SB2", L, sub, 300)
     o["hr_plant_minus_sham@0"] = difftest("hr", 0, sub, 300)
+    o["hr_plant_minus_sham@34"] = difftest("hr", 34, sub, 300)
+    o["hr_boot95@34"] = dayboot("hr", 34, sub)
+    o["hr_plantB2@0_env_partialled"] = round(pooled("hr_noenv", "PB2_noenv", 0, sub), 4)
+    o["hr_shamB2@0_env_partialled"] = round(pooled("hr_noenv", "SB2_noenv", 0, sub), 4)
+    amps = [(S[i]["PB2_amp"], S[i]["SB2_amp"]) for i in sub]
+    o["B2_envelope_median_mV"] = {"plant": round(float(np.median([a for a, b in amps])), 2), "sham": round(float(np.median([b for a, b in amps])), 2)}
     o["hr_plantB2@0_motion_partialled"] = round(pooled("hr_nomot", "PB2", 0, sub), 4)
     o["hr_boot95@0"] = dayboot("hr", 0, sub)
     # valence -> B2 (pre-specified Δa+Δb = 42 s)
     o["val_plantB2@42"] = test("val", "PB2", 42, sub); o["val_shamB2@42"] = test("val", "SB2", 42, sub)
     o["val_plant_minus_sham@42"] = difftest("val", 42, sub)
     o["val_plantB2@42_motion_partialled"] = round(pooled("val_nomot", "PB2", 42, sub), 4)
+    o["val_plantB2@42_env_partialled"] = round(pooled("val_noenv", "PB2_noenv", 42, sub), 4)
     o["val_boot95@42"] = dayboot("val", 42, sub)
     o["path_a_val_hr@8"] = round(pooled("val", "hr", 8, sub), 3)
     res["configs"][name] = o; print(name, json.dumps(o))
