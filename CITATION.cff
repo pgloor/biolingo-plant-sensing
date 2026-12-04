@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the associated manuscript."
-title: "Biolingo Plant Sensing — Mechanosensory Coupling Analysis"
+title: "Biolingo Plant Sensing — Human–Plant Coupling Analysis"
 type: software
 authors:
   - family-names: Gloor
@@ -10,9 +10,20 @@ license: MIT
 repository-code: "https://github.com/pgloor/biolingo-plant-sensing"
 preferred-citation:
   type: article
-  title: "Mechanosensory Coupling Between Human Cardiac Activity and Plant Bioelectric Potentials: A Naturalistic Self-Study with Spectral Validation"
+  title: "Does a Plant Sense the Human Heartbeat? Plant Bioelectric Potentials Co-vary with Human Heart Rate"
   authors:
     - family-names: Gloor
       given-names: Peter A.
+    - family-names: Bringewatt
+      given-names: Nils
+    - family-names: Jetter
+      given-names: Jakob
+    - family-names: Löhnert
+      given-names: Sarah
+    - family-names: Stein
+      given-names: Elisabeth
+    - family-names: Wolf
+      given-names: Simon M.
+  journal: "Sensors"
   year: 2026
-  notes: "Manuscript under review."
+  notes: "Manuscript sensors-4677705, under review (revision 1)."

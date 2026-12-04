@@ -1,9 +1,11 @@
-# Biolingo Plant Sensing — Mechanosensory Coupling Analysis
+# Biolingo Plant Sensing — Human–Plant Coupling Analysis
 
 Analysis code accompanying the study:
 
-> **Mechanosensory Coupling Between Human Cardiac Activity and Plant Bioelectric Potentials: A Naturalistic Self-Study with Spectral Validation**
-> Peter A. Gloor (2026). *Manuscript under review.*
+> **Does a Plant Sense the Human Heartbeat? Plant Bioelectric Potentials Co-vary with Human Heart Rate**
+> Peter A. Gloor, Nils Bringewatt, Jakob Jetter, Sarah Löhnert, Elisabeth Stein, Simon M. Wolf (2026). *Sensors, manuscript sensors-4677705, under review (revision 1).*
+>
+> Earlier title of the exploratory part: "Mechanosensory Coupling Between Human Cardiac Activity and Plant Bioelectric Potentials: A Naturalistic Self-Study with Spectral Validation".
 
 This repository contains the Python analysis pipeline used to test whether human
 emotional states couple to the bioelectric potentials of a co-located
@@ -114,7 +116,7 @@ electrode cables were crossed between the units on 22 Nov.
 
 | File | Content |
 |------|---------|
-| `docs/SHAM_RECORDING_PROTOCOL_2026-11-05.md` | pre-specified band, lags and primary outcome (written before the first recording) |
+| `docs/SHAM_RECORDING_PROTOCOL_2026-11-05.md` | pre-specified band, lags and primary outcome. Written on 5 Nov 2026, two days before the first recording, and committed to this repository on 27 Nov 2026 together with the data; the commit date therefore does not document the pre-specification, the file's own date and the author's records do |
 | `data/sham_replication_log.csv.zip` | 1 Hz log: FER valence/arousal, Polar HR/RMSSD, CO₂, VOC, motion energy, face displacement, swap flag, 1-s means of both units |
 | `data/sham_raw10hz/YYYYMMDD.npz` | 10 Hz bin means of both units rebuilt from the stored 100 Hz raw stream (`analysis/sham_raw_to_10hz.py`) |
 | `analysis/sham_replication.py` | full pipeline: pulse-free 1 Hz series, role assignment, exclusions, segments, B2 envelope, pooled correlations, circular-shift nulls, day-block bootstrap, mediation with the lag grid inside the null |

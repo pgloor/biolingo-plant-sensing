@@ -1,6 +1,6 @@
 # Sham-controlled replication — recording protocol (sensors-4677705 revision)
 
-Fixed before the first session; do not change during the campaign.
+Written 5 November 2026 (first recording 7 November 2026); committed to this repository on 27 November 2026 with the data. Fixed before the first session; not changed during the campaign. The Hilbert-envelope estimator and the 10 Hz reconstruction used in `analysis/sham_replication.py` are not in this protocol; they were adopted after the SCD41 pulse artefact was found.
 
 ## Hypotheses (confirmatory, lags fixed from Study 1)
 - H1 (plant ≠ sham): the lagged correlation of FER valence with the plant channel
