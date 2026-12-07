@@ -38,11 +38,14 @@ and an optional window-closed CO₂ threshold.
 
 ## Availability
 
-The raw dataset for the manuscript is archived separately. For a citable, versioned
-release, deposit the CSV on a DOI-issuing repository (e.g. Zenodo or Dryad) and link
-it here:
+All data behind the manuscript are in this folder and were available to the reviewers
+from the first submission:
 
-- **Dataset DOI:** _to be added_
+| File | Content |
+|------|---------|
+| `co2_emotion_log 2.csv.zip` | exploratory part of Study 1 (April 2026): the 1 Hz log with plant voltage (Plant1 `ecg_mv`, Plant2 `ecg2_mv`), CO₂, VOC, HR, RMSSD and FER valence/arousal |
+| `sham_replication_log.csv.zip` | sham-controlled test (November 2026): 1 Hz log with both units, FER, Polar, gas sensors, motion energy, face displacement and the swap flag |
+| `sham_raw10hz/YYYYMMDD.npz` | 10 Hz bin means of both units rebuilt from the stored 100 Hz raw stream |
 
-For peer review, the data should be made available at submission rather than upon
-acceptance.
+The repository is archived on Zenodo at each manuscript milestone; the DOI of the release
+that accompanies the published article is given in the paper's Data Availability Statement.
