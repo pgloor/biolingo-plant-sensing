@@ -121,6 +121,7 @@ electrode cables were crossed between the units on 22 Nov.
 | `data/sham_raw10hz/YYYYMMDD.npz` | 10 Hz bin means of both units rebuilt from the stored 100 Hz raw stream (`analysis/sham_raw_to_10hz.py`) |
 | `analysis/sham_replication.py` | full pipeline: pulse-free 1 Hz series, role assignment, exclusions, segments, B2 envelope, pooled correlations, circular-shift nulls, day-block bootstrap, mediation with the lag grid inside the null |
 | `analysis/sham_results.json`, `analysis/sham_figure.py`, `analysis/sham_figure.png` | results and Figure 7 of the revised manuscript |
+| `analysis/sham_drift_check.py` | round-2 checks: recording-day table, detrending sensitivity of the sham's negative HR correlation (drift), mediation at the pre-specified lags |
 
 ```bash
 unzip data/sham_replication_log.csv.zip -d data/
