@@ -47,5 +47,4 @@ from the first submission:
 | `sham_replication_log.csv.zip` | sham-controlled test (November 2026): 1 Hz log with both units, FER, Polar, gas sensors, motion energy, face displacement and the swap flag |
 | `sham_raw10hz/YYYYMMDD.npz` | 10 Hz bin means of both units rebuilt from the stored 100 Hz raw stream |
 
-The repository is archived on Zenodo at each manuscript milestone; the DOI of the release
-that accompanies the published article is given in the paper's Data Availability Statement.
+This repository is the archive of record for these data; the commit history documents every change.
